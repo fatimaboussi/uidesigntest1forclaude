@@ -1,0 +1,15 @@
+# Decisions
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | English only for v1; logical CSS properties throughout | Your choice; keeps Arabic possible later without a rewrite |
+| 2 | No backend: typed content in the repo | Your choice; nothing to host or secure, and fits GitHub Pages |
+| 3 | No admin area in v1 | Your choice; tests are edited in code |
+| 4 | Mood: calm and clinical | Your choice |
+| 5 | Palette: I propose three in Phase 2, avoiding generic hospital teal | You asked for "something medical", leaving the details to me |
+| 6 | Motion: one load moment plus click feedback | You said "it shows but isn't the main thing" |
+| 7 | Hosting: GitHub Pages, base path `/uidesigntest1forclaude/` | Your choice; the repo is public, so Pages is free |
+| 8 | No tool constraints | No preference given after the explanation |
+| 9 | Contact form sends nothing (demo) and says "Message ready" | There is no backend, and no message may be sent without approval |
+| 10 | 14 tests from the CBC and basic metabolic panel | These are the most common panels on a routine report |
+| 11 | Flags computed from value and range, never stored | Prevents stale or wrong flags |
