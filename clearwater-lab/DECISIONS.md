@@ -13,3 +13,6 @@
 | 9 | Contact form sends nothing (demo) and says "Message ready" | There is no backend, and no message may be sent without approval |
 | 10 | 14 tests from the CBC and basic metabolic panel | These are the most common panels on a routine report |
 | 11 | Flags computed from value and range, never stored | Prevents stale or wrong flags |
+| 12 | Ranges from MedlinePlus Medical Encyclopedia; explanations from MedlinePlus lab-test pages | Lab-test pages mostly give no numbers; encyclopedia pages do. Same publisher, both read 2026-12-04 |
+| 13 | BUN SI value converted by us (×0.357) and labelled "converted" | Source gives mg/dL only |
+| 14 | New personal environment "uidesigntest1forclaude" allowing medlineplus.gov and www.nhs.uk | Default network blocked the sources; you approved the change |
