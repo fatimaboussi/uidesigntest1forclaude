@@ -16,3 +16,7 @@
 | 12 | Ranges from MedlinePlus Medical Encyclopedia; explanations from MedlinePlus lab-test pages | Lab-test pages mostly give no numbers; encyclopedia pages do. Same publisher, both read 2026-12-04 |
 | 13 | BUN SI value converted by us (×0.357) and labelled "converted" | Source gives mg/dL only |
 | 14 | New personal environment "uidesigntest1forclaude" allowing medlineplus.gov and www.nhs.uk | Default network blocked the sources; you approved the change |
+| 15 | impeccable's launcher not run (it downloads a binary); its written playbooks followed by hand | You hadn't approved running downloaded programs |
+| 16 | Light theme | Scene: at home, ordinary room light, checking a portal result |
+| 17 | One "outside" colour for both low and high, burnt orange not red | Out of range is not an emergency; direction shown by words, icon and position |
+| 18 | Fonts self-hosted via Fontsource npm packages (OFL-1.1) | No third-party font requests; licence recorded |
