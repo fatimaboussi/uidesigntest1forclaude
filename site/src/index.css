@@ -19,6 +19,15 @@
   /* Stain */
   --stain-eosin-50: #F7E9EC; --stain-eosin-25: #FFFBFC; --stain-indigo-950: #1F1D4A; --stain-indigo-600: #58506E;
   --stain-indigo-700: #33318A; --stain-eosin-200: #EBCFD6; --stain-rust-900: #8E3B12; --stain-ochre-800: #7A5A0E;
+  /* Scrubs */
+  --scrubs-mist: #EEF4F1; --scrubs-white: #FFFFFF; --scrubs-pine-950: #13241E; --scrubs-pine-600: #4E5F58;
+  --scrubs-green-700: #2E6A58; --scrubs-green-100: #D2E6DC; --scrubs-rust-800: #A0481A; --scrubs-violet-700: #64509A; --scrubs-gold-700: #85640F;
+  /* Ward */
+  --ward-linen: #F4F6F9; --ward-white: #FFFFFF; --ward-navy-950: #111A2C; --ward-navy-500: #4D5870;
+  --ward-navy-800: #1E3A70; --ward-navy-100: #DAE2F1; --ward-rust-800: #A34A16; --ward-violet-700: #5E4B98; --ward-gold-700: #80600E;
+  /* Night */
+  --night-950: #12141C; --night-900: #1B1E29; --night-ink: #E9EAF2; --night-muted: #A6A9BC;
+  --night-lavender-300: #B3A6EC; --night-lavender-900: #3A3558; --night-amber-300: #F2A46C; --night-gold-300: #E2BE5C; --night-on: #17142A;
 }
 
 /* 2. SEMANTIC: what a colour is for. Components only ever use these. */
@@ -38,10 +47,30 @@
   --panel-cbc: var(--stain-indigo-700); --panel-bmp: var(--stain-ochre-800);
 }
 :root {
+  --shadow-ink: var(--ink); /* shadows stay dark on dark themes */
   --line: color-mix(in srgb, var(--ink) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--ink) 22%, transparent);
   --wash: color-mix(in srgb, var(--ink) 4%, var(--surface));
-  --shadow-pop: 0 14px 36px -14px color-mix(in srgb, var(--ink) 40%, transparent);
+  --shadow-pop: 0 14px 36px -14px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+}
+
+[data-palette="d"] {
+  --ground: var(--scrubs-mist); --surface: var(--scrubs-white); --ink: var(--scrubs-pine-950); --ink-muted: var(--scrubs-pine-600);
+  --accent: var(--scrubs-green-700); --on-accent: #FFFFFF; --band: var(--scrubs-green-100); --outside: var(--scrubs-rust-800);
+  --panel-cbc: var(--scrubs-violet-700); --panel-bmp: var(--scrubs-gold-700);
+}
+[data-palette="e"] {
+  --ground: var(--ward-linen); --surface: var(--ward-white); --ink: var(--ward-navy-950); --ink-muted: var(--ward-navy-500);
+  --accent: var(--ward-navy-800); --on-accent: #FFFFFF; --band: var(--ward-navy-100); --outside: var(--ward-rust-800);
+  --panel-cbc: var(--ward-violet-700); --panel-bmp: var(--ward-gold-700);
+}
+[data-palette="f"] {
+  color-scheme: dark;
+  --ground: var(--night-950); --surface: var(--night-900); --ink: var(--night-ink); --ink-muted: var(--night-muted);
+  --accent: var(--night-lavender-300); --on-accent: var(--night-on); --band: var(--night-lavender-900); --outside: var(--night-amber-300);
+  --panel-cbc: var(--night-lavender-300); --panel-bmp: var(--night-gold-300);
+  --shadow-ink: #000000;
+  --hover-mix: white;
 }
 
 /* Type: one family by default, a reading serif as the alternative */
@@ -60,7 +89,7 @@
   --rangebar-halo: var(--surface);
   --button-bg: var(--accent);
   --button-fg: var(--on-accent);
-  --button-bg-hover: color-mix(in srgb, var(--accent) 88%, black);
+  --button-bg-hover: color-mix(in srgb, var(--accent) 86%, var(--hover-mix, black));
   --focus-ring: var(--accent);
 }
 

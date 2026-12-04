@@ -19,7 +19,7 @@ export function Home() {
             For learning, not diagnosis.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to="/results" className="press inline-flex min-h-12 items-center gap-1.5 rounded-control bg-[var(--button-bg)] px-5 font-semibold text-[var(--button-fg)] shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_25%,transparent)] transition-[background-color] duration-150 hover-fine:bg-[var(--button-bg-hover)]">
+            <Link to="/results" className="press inline-flex min-h-12 items-center gap-1.5 rounded-control bg-[var(--button-bg)] px-5 font-semibold text-[var(--button-fg)] shadow-[0_1px_2px_color-mix(in_srgb,var(--shadow-ink)_25%,transparent)] transition-[background-color] duration-150 hover-fine:bg-[var(--button-bg-hover)]">
               View sample results
               <Chevron className="size-4" />
             </Link>
@@ -29,7 +29,7 @@ export function Home() {
           </div>
         </div>
 
-        <figure className="rounded-[20px] bg-surface p-6 shadow-[0_0_0_1px_var(--line),0_24px_48px_-28px_color-mix(in_srgb,var(--ink)_35%,transparent)] sm:p-8">
+        <figure className="rounded-[20px] bg-surface p-6 shadow-[0_0_0_1px_var(--line),0_24px_48px_-28px_color-mix(in_srgb,var(--shadow-ink)_35%,transparent)] sm:p-8">
           <div className="flex items-baseline justify-between gap-4">
             <span className="flex items-center gap-2.5 text-lg font-semibold">
               <span className="h-3 w-[11px] rounded-[2px_2px_4px_4px] bg-panel-cbc" aria-hidden />

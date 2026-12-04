@@ -21,3 +21,4 @@
 | 17 | One "outside" colour for both low and high, burnt orange not red | Out of range is not an emergency; direction shown by words, icon and position |
 | 18 | Fonts self-hosted via Fontsource npm packages (OFL-1.1) | No third-party font requests; licence recorded |
 | 19 | **Design switcher added** (colour A/B/C, font 1/2, text size standard/larger), saved in the browser | You asked for it. Safe because every palette passes contrast and low/high always carry words and ▲/▼, so meaning never depends on colour. Replaces the prompt's "no style switcher" |
+| 20 | Three more palettes: Scrubs (surgical green), Ward (navy and linen), Night (dark) | You asked for more decent medical themes. All pairs measured (`tools/contrast2.py`), all pass AA; Night uses black-tinted shadows and `color-scheme: dark` |

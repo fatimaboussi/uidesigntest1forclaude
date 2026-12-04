@@ -46,15 +46,15 @@ export function DesignSwitcher() {
           id={panelId}
           role="dialog"
           aria-label="Design settings"
-          className="popover absolute end-0 top-[calc(100%+8px)] z-20 w-[min(22rem,calc(100vw-2rem))] rounded-[16px] bg-surface p-2 shadow-pop ring-1 ring-line"
+          className="popover absolute end-0 top-[calc(100%+8px)] z-20 w-[min(24rem,calc(100vw-2rem))] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[16px] bg-surface p-2 shadow-pop ring-1 ring-line"
         >
           <div className="px-2 pb-1 pt-2 text-base font-bold">Design</div>
 
-          <Group legend="Colour">
+          <Group legend="Colour" grid>
             {paletteOptions.map((o) => (
-              <Option key={o.value} name="palette" value={o.value} checked={design.palette === o.value} onChange={() => choose({ palette: o.value })}>
+              <Option key={o.value} name="palette" value={o.value} checked={design.palette === o.value} onChange={() => choose({ palette: o.value })} stacked>
                 <span className="flex shrink-0 gap-[3px]" aria-hidden>
-                  {o.swatch.map((c) => <i key={c} className="size-3.5 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,.15)]" style={{ background: c }} />)}
+                  {o.swatch.map((c) => <i key={c} className="size-3.5 rounded-full shadow-[inset_0_0_0_1px_var(--line-strong)]" style={{ background: c }} />)}
                 </span>
                 <Label name={o.name} note={o.note} />
               </Option>
@@ -96,9 +96,9 @@ function Group({ legend, grid, children }: { legend: string; grid?: boolean; chi
   )
 }
 
-function Option({ name, value, checked, onChange, children }: { name: string; value: string; checked: boolean; onChange: () => void; children: React.ReactNode }) {
+function Option({ name, value, checked, onChange, stacked, children }: { name: string; value: string; checked: boolean; onChange: () => void; stacked?: boolean; children: React.ReactNode }) {
   return (
-    <label className="option relative flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-2.5 py-1.5 shadow-[0_0_0_1px_var(--line)] transition-[box-shadow,background-color] duration-150 hover-fine:bg-wash has-checked:shadow-[0_0_0_2px_var(--accent)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+    <label className={`option relative flex min-h-11 cursor-pointer rounded-control px-2.5 py-1.5 ${stacked ? 'flex-col items-start gap-1.5 py-2' : 'items-center gap-3'} shadow-[0_0_0_1px_var(--line)] transition-[box-shadow,background-color] duration-150 hover-fine:bg-wash has-checked:shadow-[0_0_0_2px_var(--accent)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent`}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="absolute opacity-0" />
       {children}
     </label>

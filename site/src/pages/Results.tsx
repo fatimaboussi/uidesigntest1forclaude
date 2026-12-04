@@ -76,13 +76,13 @@ export function Results() {
       {/* key = patient only: switching patient replays the settle; switching units does not */}
       <div key={patient.id} className="mt-4 space-y-5">
         {outside.length > 0 && (
-          <section aria-labelledby="worth" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:px-6">
+          <section aria-labelledby="worth" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_color-mix(in_srgb,var(--shadow-ink)_6%,transparent)] sm:px-6">
             <h2 id="worth" className="pt-3 text-lg font-bold">Worth asking about <span className="font-normal text-ink-muted">({outside.length})</span></h2>
             <ul>{outside.map((r) => <ResultRow key={r.t.slug} test={r.t} value={r.value} sex={patient.sex} units={units} index={i++} />)}</ul>
           </section>
         )}
 
-        {inside.length > 0 && <section aria-labelledby="inside" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:px-6">
+        {inside.length > 0 && <section aria-labelledby="inside" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_color-mix(in_srgb,var(--shadow-ink)_6%,transparent)] sm:px-6">
           <h2 id="inside" className="pt-3 text-lg font-bold">In the example range <span className="font-normal text-ink-muted">({inside.length})</span></h2>
           {panels.map((panel) => {
             const list = inside.filter((r) => r.t.panel === panel.id)
