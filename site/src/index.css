@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "@fontsource-variable/public-sans/wght.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+
+/* ------------------------------------------------------------------
+   Design tokens (design-system skill: primitive -> semantic -> component)
+   Every colour pair is contrast-measured in clearwater-lab/PHASE2.md.
+   ------------------------------------------------------------------ */
+
+/* 1. PRIMITIVES: raw values, one block per palette */
+:root {
+  /* Report */
+  --report-paper: #FBFCFD; --report-white: #FFFFFF; --report-slate-900: #17232C; --report-slate-600: #52606B;
+  --report-blue-700: #245A8C; --report-blue-100: #D9E6EF; --report-rust-700: #A4541A; --report-violet-600: #6E5A9E; --report-gold-700: #86650F;
+  /* Tube caps */
+  --caps-lilac-50: #F3F1F7; --caps-white: #FFFFFF; --caps-plum-950: #1E1A2B; --caps-plum-600: #5A5469;
+  --caps-lavender-700: #5B3F94; --caps-lavender-100: #E2DCEE; --caps-rust-800: #9C4A12; --caps-gold-700: #8A6510;
+  /* Stain */
+  --stain-eosin-50: #F7E9EC; --stain-eosin-25: #FFFBFC; --stain-indigo-950: #1F1D4A; --stain-indigo-600: #58506E;
+  --stain-indigo-700: #33318A; --stain-eosin-200: #EBCFD6; --stain-rust-900: #8E3B12; --stain-ochre-800: #7A5A0E;
+}
+
+/* 2. SEMANTIC: what a colour is for. Components only ever use these. */
+:root, [data-palette="b"] {
+  --ground: var(--caps-lilac-50); --surface: var(--caps-white); --ink: var(--caps-plum-950); --ink-muted: var(--caps-plum-600);
+  --accent: var(--caps-lavender-700); --on-accent: #FFFFFF; --band: var(--caps-lavender-100); --outside: var(--caps-rust-800);
+  --panel-cbc: var(--caps-lavender-700); --panel-bmp: var(--caps-gold-700);
+}
+[data-palette="a"] {
+  --ground: var(--report-paper); --surface: var(--report-white); --ink: var(--report-slate-900); --ink-muted: var(--report-slate-600);
+  --accent: var(--report-blue-700); --on-accent: #FFFFFF; --band: var(--report-blue-100); --outside: var(--report-rust-700);
+  --panel-cbc: var(--report-violet-600); --panel-bmp: var(--report-gold-700);
+}
+[data-palette="c"] {
+  --ground: var(--stain-eosin-50); --surface: var(--stain-eosin-25); --ink: var(--stain-indigo-950); --ink-muted: var(--stain-indigo-600);
+  --accent: var(--stain-indigo-700); --on-accent: #FFFFFF; --band: var(--stain-eosin-200); --outside: var(--stain-rust-900);
+  --panel-cbc: var(--stain-indigo-700); --panel-bmp: var(--stain-ochre-800);
+}
+:root {
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --shadow-pop: 0 14px 36px -14px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+/* Type: one family by default, a reading serif as the alternative */
+:root, [data-font="atk"] { --font-ui-stack: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif; --font-read-stack: var(--font-ui-stack); }
+[data-font="pub"] { --font-ui-stack: "Public Sans Variable", system-ui, sans-serif; --font-read-stack: "Source Serif 4 Variable", Georgia, serif; }
+[data-size="m"] { font-size: 100%; }
+[data-size="l"] { font-size: 118.75%; }
+
+/* 3. COMPONENT tokens */
+:root {
+  --rangebar-track: color-mix(in srgb, var(--ink) 9%, transparent);
+  --rangebar-band: var(--band);
+  --rangebar-band-edge: color-mix(in srgb, var(--ink) 28%, transparent);
+  --rangebar-marker: var(--ink);
+  --rangebar-marker-outside: var(--outside);
+  --rangebar-halo: var(--surface);
+  --button-bg: var(--accent);
+  --button-fg: var(--on-accent);
+  --button-bg-hover: color-mix(in srgb, var(--accent) 88%, black);
+  --focus-ring: var(--accent);
+}
+
+/* Expose to Tailwind v4 as utilities (bg-surface, text-ink, font-ui …) */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-band: var(--band);
+  --color-outside: var(--outside);
+  --color-panel-cbc: var(--panel-cbc);
+  --color-panel-bmp: var(--panel-bmp);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-wash: var(--wash);
+  --font-ui: var(--font-ui-stack);
+  --font-read: var(--font-read-stack);
+  --radius-chip: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --shadow-pop: var(--shadow-pop);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-ui-stack);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body { line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--band); color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    html { transition: background-color 200ms ease, color 200ms ease; }
+  }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.sr-only-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------------------------
+   Interaction (make-interfaces-feel-better + emil-design-eng)
+   ------------------------------------------------------------------ */
+@custom-variant hover-fine (@media (hover: hover) and (pointer: fine) { &:hover });
+
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Scale on press: 0.96, transform only, never `transition: all` */
+.press { transition-property: transform, background-color, color, box-shadow; transition-duration: 160ms; transition-timing-function: var(--ease-out); }
+.press:active { transform: scale(0.96); }
+
+/* Popover grows from its trigger (top-right), 180ms ease-out; exit is instant (unmount) */
+.popover { transform-origin: top right; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  @starting-style { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+
+/* Expanded explanation: content fades in and lifts 4px; no height animation */
+.reveal { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  @starting-style { opacity: 0; transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active { transform: none; }
+  .popover, .reveal { transition: opacity 150ms ease; @starting-style { opacity: 0; transform: none; } }
+}
+
+/* Browser surfaces carry the palette (craft-floor) */
+html { scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent; accent-color: var(--accent); }
+input, textarea { caret-color: var(--accent); }
+a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+abbr[title] { text-decoration: none; cursor: help; }
+
+/* Choreography: range-bar markers settle from the band centre to their value.
+   Lead = out-of-range rows (first in order). Delays shrink (0, 46, 83, 112 … → 230ms cap), never uniform.
+   Markers are visible from frame one; only transform moves. */
+@keyframes settle { from { transform: translateX(var(--from)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .settle { animation: settle 450ms var(--ease-out) var(--delay, 0ms) both; }
+}
