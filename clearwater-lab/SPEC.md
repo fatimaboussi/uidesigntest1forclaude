@@ -48,6 +48,7 @@ Home → "View sample results" → pick a sample patient → scan the range bars
 - **Mood:** calm and clinical, clearly medical, but not the generic hospital teal.
 - **Signature element:** the range bar. Each value is placed against its example range, with the status shown in words and position, not colour alone.
 - **Motion:** noticeable but secondary. One orchestrated moment (the range bars settle into place when results load), plus small feedback on clicks. Everything works with reduced motion.
+- **Design switcher:** a "Design" button in the header lets visitors change colour (Report, Tube caps, Stain), font (Hyperlegible, or Public Sans + Serif) and text size. The choice is saved in their browser. See Decision 19.
 - **Language:** English only. CSS uses logical start/end properties so Arabic can be added later.
 
 ## Stack

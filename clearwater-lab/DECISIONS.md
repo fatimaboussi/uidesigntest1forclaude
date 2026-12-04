@@ -20,3 +20,4 @@
 | 16 | Light theme | Scene: at home, ordinary room light, checking a portal result |
 | 17 | One "outside" colour for both low and high, burnt orange not red | Out of range is not an emergency; direction shown by words, icon and position |
 | 18 | Fonts self-hosted via Fontsource npm packages (OFL-1.1) | No third-party font requests; licence recorded |
+| 19 | **Design switcher added** (colour A/B/C, font 1/2, text size standard/larger), saved in the browser | You asked for it. Safe because every palette passes contrast and low/high always carry words and ▲/▼, so meaning never depends on colour. Replaces the prompt's "no style switcher" |
