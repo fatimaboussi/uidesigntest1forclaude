@@ -1,3 +1,4 @@
+import { useTitle } from '../useTitle'
 import { Link } from 'react-router-dom'
 import { panels, tests } from '../content/tests'
 import { RangeBar } from '../components/RangeBar'
@@ -5,6 +6,7 @@ import { Status } from '../components/Status'
 import { Chevron } from '../components/Icons'
 
 export function Home() {
+  useTitle('Blood test results, explained')
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 md:grid-cols-[1fr_1.05fr] md:pt-20 lg:gap-16">

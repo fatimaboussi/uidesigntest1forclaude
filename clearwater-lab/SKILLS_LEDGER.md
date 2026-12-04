@@ -18,3 +18,6 @@
 | — | gsap-* | Skipped | CSS handled the one authored motion | — |
 | — | bklit-ui | Skipped | Range bar is hand-built SVG/CSS; no charts needed | — |
 | — | ui-styling | Partly | Tailwind v4 utilities from tokens; shadcn components not needed (no complex widgets) | — |
+| Review | break-ui (fix all) | Used | `ResultRow.tsx`, `Results.tsx`, `RangeBar.tsx`, `Status.tsx`, `logic.ts`; re-verified demo / worst / empty at 1280 and 320 | Missing results → "Not reported" group; honest counts; `1,284` formatting; « » cap and "far outside the range" for off-scale values |
+| Review | Keyboard / target-size pass (Playwright) | Used | `tools/a11y.cjs` run on the production build | Two links raised to 44px; per-page titles (`useTitle.ts`) |
+| Review | impeccable critique / audit (full) | Not run | Needs the impeccable launcher (downloads a binary) | — |

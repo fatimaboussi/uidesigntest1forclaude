@@ -1,21 +1,23 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { flagFor, flagLabel, inUnits, rangeFor } from '../content/logic'
+import { flagFor, flagLabel, formatNumber, inUnits, offScale, rangeFor } from '../content/logic'
 import type { UnitSystem } from '../content/logic'
 import type { Sex, Test } from '../content/types'
 import { RangeBar } from './RangeBar'
 import { Status } from './Status'
 import { Chevron, External } from './Icons'
 
-interface Props { test: Test; value: number; sex: Sex; units: UnitSystem; index: number }
+interface Props { test: Test; value: number | undefined; sex: Sex; units: UnitSystem; index: number }
 
 export function ResultRow({ test, value, sex, units, index }: Props) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const range = rangeFor(test, sex)
-  const flag = flagFor(value, range)
-  const shown = inUnits(value, range, units)
-  const out = flag !== 'in-range'
+  const reported = value !== undefined
+  const flag = reported ? flagFor(value, range) : undefined
+  const shown = inUnits(value ?? 0, range, units)
+  const out = flag === 'low' || flag === 'high'
+  const far = reported && offScale(shown.value, shown.low, shown.high) !== null
 
   return (
     <li className="border-t border-line py-4 first:border-t-0">
@@ -25,20 +27,26 @@ export function ResultRow({ test, value, sex, units, index }: Props) {
           <span className="min-w-0 [overflow-wrap:anywhere]">{test.name}</span>
           <abbr title={test.name} className="text-sm font-normal text-ink-muted no-underline">{test.short}</abbr>
         </h3>
-        <p className={`tabular whitespace-nowrap text-lg font-bold ${out ? 'text-outside' : ''}`}>
-          {shown.value}
-          <span className="ms-1 text-xs font-normal text-ink-muted">{shown.unit}</span>
-        </p>
+        {reported ? (
+          <p className={`tabular whitespace-nowrap text-lg font-bold ${out ? 'text-outside' : ''}`}>
+            {formatNumber(shown.value)}
+            <span className="ms-1 text-xs font-normal text-ink-muted">{shown.unit}</span>
+          </p>
+        ) : (
+          <p className="text-sm text-ink-muted">No value</p>
+        )}
       </div>
 
       <div className="mt-1.5">
-        <RangeBar value={shown.value} low={shown.low} high={shown.high} flag={flag} index={index} />
+        <RangeBar value={reported ? shown.value : undefined} low={shown.low} high={shown.high} flag={flag} index={index} />
       </div>
 
       <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <Status flag={flag} />
+        <Status flag={flag} offScale={far} />
         <span className="sr-only-text">
-          {`${test.name} ${shown.value} ${shown.unit}. ${flagLabel[flag]}. Example range ${shown.low} to ${shown.high} ${shown.unit}.`}
+          {reported && flag
+            ? `${test.name} ${formatNumber(shown.value)} ${shown.unit}. ${flagLabel[flag]}${far ? ', far outside the range' : ''}. Example range ${shown.low} to ${shown.high} ${shown.unit}.`
+            : `${test.name}: not reported on this sample.`}
         </span>
         <button
           type="button"
@@ -57,9 +65,10 @@ export function ResultRow({ test, value, sex, units, index }: Props) {
           <p className="max-w-[62ch]">{test.measures}</p>
           <div>
             <h4 className="font-ui text-[0.9375rem] font-semibold">
-              {flag === 'in-range' ? 'Your result is inside the example range.' : `Common reasons a result is ${flag === 'low' ? 'low' : 'high'}`}
+              {!flag ? 'This test has no value on this report.' : flag === 'in-range' ? 'This result is inside the example range.' : `Common reasons a result is ${flag}`}
             </h4>
-            {flag !== 'in-range' && (
+            {!flag && <p className="mt-1.5 max-w-[62ch]">Labs sometimes leave a test out, for example if it was not requested or the sample could not be used. The lab or your doctor can tell you why.</p>}
+            {out && flag && (
               <ul className="mt-1.5 list-disc space-y-1 ps-5 marker:text-ink-muted">
                 {(flag === 'low' ? test.whenLow : test.whenHigh).map((r) => <li key={r}>{r}</li>)}
               </ul>
@@ -72,8 +81,8 @@ export function ResultRow({ test, value, sex, units, index }: Props) {
             </ul>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-ui text-sm">
-            <Link to={`/tests/${test.slug}`} className="font-semibold text-accent underline underline-offset-4">Read the full {test.name.toLowerCase()} page</Link>
-            <a href={test.sources[0].url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-ink-muted underline underline-offset-4">
+            <Link to={`/tests/${test.slug}`} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Read the full {test.name.toLowerCase()} page</Link>
+            <a href={test.sources[0].url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-ink-muted underline underline-offset-4">
               Source: MedlinePlus <External className="size-3.5" /><span className="sr-only-text">(opens in a new tab)</span>
             </a>
           </div>

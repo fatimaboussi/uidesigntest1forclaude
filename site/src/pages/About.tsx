@@ -1,4 +1,6 @@
+import { useTitle } from '../useTitle'
 export function About() {
+  useTitle('About')
   return (
     <article className="mx-auto max-w-[44rem] px-4 pt-8 sm:px-6 sm:pt-12">
       <h1 className="text-[clamp(1.75rem,4vw,2.25rem)] font-bold leading-tight tracking-[-0.02em]">About Clearwater Lab</h1>

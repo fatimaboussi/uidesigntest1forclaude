@@ -1,3 +1,4 @@
+import { useTitle } from '../useTitle'
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { matches } from '../content/logic'
@@ -5,6 +6,7 @@ import { panels, tests } from '../content/tests'
 import { Chevron, Search } from '../components/Icons'
 
 export function Tests() {
+  useTitle('Test library')
   const [q, setQ] = useState('')
   const inputId = useId()
   const found = tests.filter((t) => matches(t, q))

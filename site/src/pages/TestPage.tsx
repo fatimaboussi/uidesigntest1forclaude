@@ -1,3 +1,4 @@
+import { useTitle } from '../useTitle'
 import { Link, useParams } from 'react-router-dom'
 import { panels, testBySlug } from '../content/tests'
 import { RangeBar } from '../components/RangeBar'
@@ -9,6 +10,7 @@ const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeri
 export function TestPage() {
   const { slug = '' } = useParams()
   const test = testBySlug[slug]
+  useTitle(test ? `${test.name} (${test.short})` : 'Page not found')
   if (!test) return <NotFound />
   const panel = panels.find((p) => p.id === test.panel)!
 

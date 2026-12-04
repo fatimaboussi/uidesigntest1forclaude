@@ -1,7 +1,9 @@
+import { useTitle } from '../useTitle'
 import { Link } from 'react-router-dom'
 import { RangeBar } from '../components/RangeBar'
 
 export function NotFound() {
+  useTitle('Page not found')
   return (
     <div className="mx-auto max-w-xl px-4 pt-16 sm:px-6">
       <h1 className="text-3xl font-bold tracking-[-0.02em]">This page is outside the range.</h1>

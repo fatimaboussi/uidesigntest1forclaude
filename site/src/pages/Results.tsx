@@ -1,3 +1,4 @@
+import { useTitle } from '../useTitle'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { flagFor, rangeFor } from '../content/logic'
@@ -11,15 +12,24 @@ import { DevDataToggle, useDevFixture } from '../components/DevDataToggle'
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export function Results() {
+  useTitle('Sample results')
   const [params, setParams] = useSearchParams()
   const fixture = useDevFixture()
   const patient = fixture ?? patients.find((p) => p.id === params.get('p')) ?? patients[0]
   const [units, setUnits] = useState<UnitSystem>('conventional')
 
-  // break-ui: missing values flow through unhandled (finding #1), cast keeps today's runtime behaviour
-  const rows = tests.map((t) => ({ t, value: patient.results[t.slug] as number, flag: flagFor(patient.results[t.slug] as number, rangeFor(t, patient.sex)) }))
-  const outside = rows.filter((r) => r.flag !== 'in-range')
+  const rows = tests.map((t) => {
+    const value = patient.results[t.slug]
+    return { t, value, flag: value === undefined ? undefined : flagFor(value, rangeFor(t, patient.sex)) }
+  })
+  const outside = rows.filter((r) => r.flag === 'low' || r.flag === 'high')
   const inside = rows.filter((r) => r.flag === 'in-range')
+  const missing = rows.filter((r) => r.flag === undefined)
+  const reported = rows.length - missing.length
+  const summary =
+    reported === 0 ? 'No results were reported for this sample.'
+    : outside.length === 0 ? `All ${reported} reported results are inside their example range.`
+    : `${outside.length} of ${reported} reported results ${outside.length === 1 ? 'is' : 'are'} outside the example range.`
   let i = 0
 
   return (
@@ -60,7 +70,7 @@ export function Results() {
       </div>
 
       <p className="mt-5 text-sm text-ink-muted" aria-live="polite">
-        {patient.label}, collected {dateFmt.format(new Date(patient.collectedOn))}. {outside.length === 0 ? 'Every result is inside its example range.' : `${outside.length} of ${rows.length} results are outside their example range.`}
+        {patient.label}, collected {dateFmt.format(new Date(patient.collectedOn))}. {summary}{missing.length > 0 && reported > 0 ? ` ${missing.length} not reported.` : ''}
       </p>
 
       {/* key = patient only: switching patient replays the settle; switching units does not */}
@@ -72,7 +82,7 @@ export function Results() {
           </section>
         )}
 
-        <section aria-labelledby="inside" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:px-6">
+        {inside.length > 0 && <section aria-labelledby="inside" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:px-6">
           <h2 id="inside" className="pt-3 text-lg font-bold">In the example range <span className="font-normal text-ink-muted">({inside.length})</span></h2>
           {panels.map((panel) => {
             const list = inside.filter((r) => r.t.panel === panel.id)
@@ -87,7 +97,13 @@ export function Results() {
               </div>
             )
           })}
-        </section>
+        </section>}
+        {missing.length > 0 && (
+          <section aria-labelledby="missing" className="rounded-card bg-surface px-4 py-2 shadow-[0_0_0_1px_var(--line)] sm:px-6">
+            <h2 id="missing" className="pt-3 text-lg font-bold">Not reported <span className="font-normal text-ink-muted">({missing.length})</span></h2>
+            <ul>{missing.map((r) => <ResultRow key={r.t.slug} test={r.t} value={undefined} sex={patient.sex} units={units} index={i++} />)}</ul>
+          </section>
+        )}
       </div>
 
       {import.meta.env.DEV && <DevDataToggle />}

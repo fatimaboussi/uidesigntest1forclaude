@@ -1,4 +1,4 @@
-import { positionOn } from '../content/logic'
+import { formatNumber, offScale, positionOn } from '../content/logic'
 import type { Flag } from '../content/types'
 
 interface Props {
@@ -13,11 +13,13 @@ interface Props {
 }
 
 /** The signature element. Decorative for assistive tech: the row states value, range and status in text. */
-export function RangeBar({ value, low, high, flag = 'in-range', index = 0, showTicks = true, size = 'md' }: Props) {
+export function RangeBar({ value, low, high, flag, index = 0, showTicks = true, size = 'md' }: Props) {
   const lo = positionOn(low, low, high)
   const hi = positionOn(high, low, high)
-  const at = value === undefined ? undefined : positionOn(value, low, high)
-  const out = flag !== 'in-range'
+  const off = value === undefined ? null : offScale(value, low, high)
+  // Off-scale values stop short of the end so the arrow cap has room
+  const at = value === undefined ? undefined : off === 'above' ? 93 : off === 'below' ? 7 : positionOn(value, low, high)
+  const out = flag === 'low' || flag === 'high'
   const lg = size === 'lg'
 
   return (
@@ -29,9 +31,17 @@ export function RangeBar({ value, low, high, flag = 'in-range', index = 0, showT
       />
       {showTicks && (
         <>
-          <span className={`tabular absolute -translate-x-1/2 text-[0.6875rem] text-ink-muted ${lg ? 'top-[30px] text-xs' : 'top-[21px]'}`} style={{ insetInlineStart: `${lo}%` }}>{low}</span>
-          <span className={`tabular absolute -translate-x-1/2 text-[0.6875rem] text-ink-muted ${lg ? 'top-[30px] text-xs' : 'top-[21px]'}`} style={{ insetInlineStart: `${hi}%` }}>{high}</span>
+          <span className={`tabular absolute -translate-x-1/2 text-[0.6875rem] text-ink-muted ${lg ? 'top-[30px] text-xs' : 'top-[21px]'}`} style={{ insetInlineStart: `${lo}%` }}>{formatNumber(low)}</span>
+          <span className={`tabular absolute -translate-x-1/2 text-[0.6875rem] text-ink-muted ${lg ? 'top-[30px] text-xs' : 'top-[21px]'}`} style={{ insetInlineStart: `${hi}%` }}>{formatNumber(high)}</span>
         </>
+      )}
+      {off && (
+        <svg
+          viewBox="0 0 16 12"
+          className={`absolute ${lg ? 'top-[13px]' : 'top-[7px]'} h-3 w-4 text-[var(--rangebar-marker-outside)] ${off === 'above' ? 'end-0' : 'start-0 -scale-x-100'}`}
+        >
+          <path d="M2 1.5 6.5 6 2 10.5M8.5 1.5 13 6l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       )}
       {at !== undefined && (
         <div

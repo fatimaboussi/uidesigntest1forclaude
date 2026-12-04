@@ -29,6 +29,17 @@ export function positionOn(x: number, low: number, high: number) {
   return Math.min(98, Math.max(2, ((x - min) / (max - min)) * 100))
 }
 
+/** 'below' / 'above' when the value falls past the visible scale (beyond half a range-width outside). */
+export function offScale(x: number, low: number, high: number): 'below' | 'above' | null {
+  const span = high - low
+  if (x < low - span / 2) return 'below'
+  if (x > high + span / 2) return 'above'
+  return null
+}
+
+const numberFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
+export const formatNumber = (n: number) => numberFmt.format(n)
+
 export function normalise(s: string) {
   return s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/₂/g, '2').replace(/ae/g, 'e').replace(/[^a-z0-9]+/g, ' ').trim()
 }
